@@ -1,0 +1,21 @@
+:root{font:16px/1.45 "Segoe UI",Arial,sans-serif;color:#142a43;background:#ecf2f8;--line:#c6d3e1;--blue:#275eb7}*{box-sizing:border-box}body,h1,h2,p{margin:0}header{display:flex;gap:15px;align-items:center;padding:12px clamp(18px,4vw,60px);height:84px;background:#132a47;color:#fff;border-bottom:4px solid #3478df}.brand-icon{width:44px;height:46px;display:grid;place-items:center;background:#275bb5;border-radius:10px;font-size:26px}h1{font-size:25px;line-height:1.15}header p,small,.hint,footer{font-size:13px}header p{color:#d2dfef}.format{margin-left:auto;border:1px solid #7087a4;border-radius:7px;padding:5px 10px;font-size:13px}main{display:grid;grid-template-columns:345px minmax(0,1fr);gap:24px;padding:clamp(14px,2.3vw,34px);height:calc(100vh - 84px);height:calc(100dvh - 84px)}aside{overflow:auto;min-height:0;padding:1px 2px 10px}form,.viewer{background:white;border:1px solid #d5e0ea;border-radius:14px;box-shadow:0 3px 14px #14345008}form{padding:19px}h2{font-size:17px;font-weight:650}label{display:block;font-size:14px;font-weight:600;margin:13px 0 4px}input,select,button{font:inherit}input,select{width:100%;min-width:0;border:1px solid #adbdce;border-radius:6px;padding:9px;color:#1b314c;background:#fff}select{background:#eef4ff;color:#204a86}button{border:1px solid var(--line);border-radius:7px;background:white;color:#244b7e;font-size:14px;cursor:pointer;min-height:34px}button:hover:enabled{background:#edf4ff;border-color:#88a7d0}button:disabled{opacity:.42;cursor:default}:focus-visible{outline:3px solid #428be2;outline-offset:2px}.pair,.exports{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair>div{min-width:0}.hint,small,footer{color:#536579}.hint{margin:8px 0 13px}.actions button{font-size:13px}.actions button:last-child{border-color:transparent}.error:not(:empty){display:block;color:#a72c24;margin-top:4px}input[aria-invalid=true]{border-color:#bb4039}details{border-top:1px solid #dde5ee;padding-top:12px;margin-top:16px}summary{cursor:pointer;font-size:14px;font-weight:600}output{float:right}input[type=range]{accent-color:var(--blue);padding:0}.exports{margin-top:12px}.exports button{min-height:44px;font-weight:600}.exports #print{background:var(--blue);color:white;border-color:var(--blue)}#toast{font-size:13px;color:#385b80;margin:10px 2px}.viewer{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}.toolbar,footer,.tools,.group{display:flex;align-items:center}.toolbar,footer{padding:10px 16px;justify-content:space-between;gap:10px;flex-wrap:wrap}.toolbar h2{line-height:1.2}.tools{gap:6px;flex-wrap:wrap}.group{border:1px solid var(--line);border-radius:7px;overflow:hidden}.group button{border:0;width:30px;font-size:20px}.group span{font-size:13px;font-variant-numeric:tabular-nums;padding:0 4px}#pages{display:flex;flex:1;align-items:flex-start;overflow:auto;min-height:0;padding:16px;background:#dce7f2;border-block:1px solid var(--line)}canvas{display:block;flex:none;height:auto;margin:auto;box-shadow:0 2px 8px #1a35542a;background:white}footer span:first-child{font-weight:600}aside>small{margin:3px} @media(max-width:820px){main{display:flex;flex-direction:column;height:auto;gap:16px}aside{overflow:visible}.viewer{height:85vh;height:85dvh;min-height:370px}.toolbar{padding:10px}.format{font-size:12px}header{height:72px}.tools{gap:4px}#pages{padding:8px}}
+
+#printPages { display: none; }
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  html, body { margin: 0; padding: 0; background: white; }
+  body > header, body > main { display: none; }
+  #printPages { display: block; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #printPages canvas {
+    display: block; width: 210mm; height: 297mm; margin: 0;
+    box-shadow: none; break-inside: avoid; break-after: page;
+  }
+  #printPages canvas:last-child { break-after: auto; }
+}
+
+@media print {
+  #printPages .printed-sheet { position: relative; width: 210mm; height: 297mm; margin: 0; padding: 0; break-inside: avoid; break-after: page; }
+  #printPages .printed-sheet:last-child { break-after: auto; }
+  #printPages .printed-sheet canvas { break-after: auto; }
+  .print-header {position:absolute;left:0;top:0;width:100%;height:auto;display:block;}
+}

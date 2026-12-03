@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#122944"><title>tu sucito.pe · Editor de consulta PDD</title><link rel="icon" href="data:,"><link rel="stylesheet" href="styles-05462a9f5183.css"><script defer src="time-logic.js"></script><script defer src="pdf-export-db0d9317a4ec.js"></script><script defer src="assets/pdf-adjunto/paginas-92c10b6d93c6.js"></script><script defer src="editor-d42adcae2b10.js"></script></head>
+<body><header><div class="brand-icon" aria-hidden="true">▤</div><div><h1>tu sucito.pe</h1><p>Editor de consulta PDD</p></div><span class="format">Formato A4</span></header>
+<main><aside><form id="editor-form" autocomplete="off"><h2>Datos de la consulta</h2>
+<label for="fullName">Nombres y apellidos</label><input id="fullName" value="EMERSON BELITO AUCCASI" placeholder="Escribe el nombre completo" maxlength="120" spellcheck="false">
+<label for="dni">DNI</label><input id="dni" value="72304388" inputmode="numeric" pattern="[0-9]{8}" placeholder="8 dígitos" aria-describedby="dniError"><small id="dniError" class="error"></small>
+<div class="pair"><div><label for="date">Fecha</label><input id="date" type="date" min="0001-01-01" max="9999-12-31" required></div><div><label for="time">Hora (24 h)</label><input id="time" required placeholder="14:30:00" aria-describedby="timeError"></div></div>
+<small id="timeError" class="error"></small><p class="hint">La hora aleatoria va de 08:30 a 16:30. También puedes escribir la hora en formato de 24 horas.</p>
+<div class="pair actions"><button type="button" id="randomTime">Generar otra hora</button><button type="button" id="restore">Restablecer datos</button></div>
+<details><summary>Ajustes de impresión y letra</summary>
+<label for="fontSize">Tamaño del texto <output id="fontSizeLabel"></output></label><input id="fontSize" type="range" min="5" max="8.5" step=".05" value="6.55">
+<label for="textDarkness">Tono del texto <output id="darknessLabel"></output></label><input id="textDarkness" type="range" min="35" max="130" value="44"></details></form>
+<div class="exports"><button id="print">Imprimir</button><button id="download">Descargar PDF</button></div><p id="toast" role="status"></p><small>Creado por Andi Aguirre</small></aside>
+<section class="viewer" aria-label="Vista previa"><div class="toolbar"><div><small>Vista previa</small><h2 id="workspace-title">PDF adjunto</h2></div><div class="tools"><div class="group"><button id="prevPage" aria-label="Página anterior">‹</button><span id="pageCounter" aria-live="polite"></span><button id="nextPage" aria-label="Página siguiente">›</button></div><div class="group"><button id="zoomOut" aria-label="Alejar">−</button><span id="zoomValue"></span><button id="zoomIn" aria-label="Ampliar">+</button></div><button id="zoomReset">Ajustar</button></div></div>
+<div id="pages"><canvas id="canvas" role="img"></canvas></div><footer><span>A4 · 300 ppp</span></footer></section>
+</main><section id="printPages" aria-label="Documento para impresión"></section></body></html>
